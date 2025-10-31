@@ -48,8 +48,16 @@ python convert_key_to_env.py
 
 ## 📚 Documentation
 
+### **Deployment Guides:**
+- **[DEPLOYMENT_SUMMARY.md](DEPLOYMENT_SUMMARY.md)** ⭐ **START HERE** - Quick overview & FAQ
+- **[RENDER_QUICK_START.md](RENDER_QUICK_START.md)** - 3-step deployment to Render.com
+- **[RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md)** - Complete Render deployment guide
+- **[RENDER_REGIONS_GUIDE.md](RENDER_REGIONS_GUIDE.md)** - Region selection & latency
+- **[FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md)** - Update API URL in frontend
+- **[HUGGINGFACE_DEPLOYMENT.md](HUGGINGFACE_DEPLOYMENT.md)** - Hugging Face Spaces deployment
+
+### **Other Documentation:**
 - **[QUICKSTART.md](QUICKSTART.md)** - Quick setup commands
-- **[HUGGINGFACE_DEPLOYMENT.md](HUGGINGFACE_DEPLOYMENT.md)** - Complete deployment guide
 - **[SECURITY.md](SECURITY.md)** - Security best practices
 - **[BACKEND_FIX.md](BACKEND_FIX.md)** - Known issues and fixes
 
@@ -116,9 +124,18 @@ See `.env.example` for template.
 
 ## 🌐 Deployment
 
-Currently deployed on: [Hugging Face Spaces](https://huggingface.co/spaces)
+### Supported Platforms:
 
-For deployment guide, see [HUGGINGFACE_DEPLOYMENT.md](HUGGINGFACE_DEPLOYMENT.md)
+#### **Render.com** (Recommended) ⭐
+- **Quick Start**: See [RENDER_QUICK_START.md](RENDER_QUICK_START.md)
+- **Full Guide**: See [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md)
+- Free tier available with 750 hours/month
+- Auto-deploy from GitHub
+- Custom domain support
+
+#### **Hugging Face Spaces**
+- For deployment guide, see [HUGGINGFACE_DEPLOYMENT.md](HUGGINGFACE_DEPLOYMENT.md)
+- Good for ML/AI focused applications
 
 ## 🆘 Support
 

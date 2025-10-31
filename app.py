@@ -175,4 +175,6 @@ def submit_medical_test():
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=7860)
+    # Use PORT environment variable for Render.com, fallback to 7860 for local
+    port = int(os.getenv('PORT', 7860))
+    app.run(host='0.0.0.0', port=port)

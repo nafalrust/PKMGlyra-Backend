@@ -20,8 +20,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Salin semua file proyek ke dalam container
 COPY . .
 
-# Buka port 7860 (wajib untuk Hugging Face Spaces)
+# Buka port 7860 untuk local, Render akan override dengan PORT env var
 EXPOSE 7860
 
-# Jalankan aplikasi Flask di port 7860
+# Jalankan aplikasi Flask (port akan diambil dari environment variable)
 CMD ["python", "app.py"]

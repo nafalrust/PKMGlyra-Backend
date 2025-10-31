@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pkmglyra-backend
+    env: docker
+    plan: free  # Ubah ke 'starter' jika perlu lebih resource
+    region: singapore  # Pilih region terdekat: singapore, oregon, frankfurt, ohio
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: FIREBASE_CREDENTIALS
+        sync: false  # Set manual via Render Dashboard
+      - key: PORT
+        value: 10000  # Render akan override ini secara otomatis
+    healthCheckPath: /health
