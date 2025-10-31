@@ -49,11 +49,13 @@ python convert_key_to_env.py
 ## 📚 Documentation
 
 ### **Deployment Guides:**
-- **[DEPLOYMENT_SUMMARY.md](DEPLOYMENT_SUMMARY.md)** ⭐ **START HERE** - Quick overview & FAQ
+- **[RAILWAY_QUICK_START.md](RAILWAY_QUICK_START.md)** ⭐⭐⭐ **RECOMMENDED** - Railway deployment (3 steps)
+- **[RAILWAY_DEPLOYMENT.md](RAILWAY_DEPLOYMENT.md)** - Complete Railway deployment guide
 - **[RENDER_QUICK_START.md](RENDER_QUICK_START.md)** - 3-step deployment to Render.com
 - **[RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md)** - Complete Render deployment guide
 - **[RENDER_REGIONS_GUIDE.md](RENDER_REGIONS_GUIDE.md)** - Region selection & latency
 - **[FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md)** - Update API URL in frontend
+- **[DEPLOYMENT_SUMMARY.md](DEPLOYMENT_SUMMARY.md)** - Quick overview & FAQ
 - **[HUGGINGFACE_DEPLOYMENT.md](HUGGINGFACE_DEPLOYMENT.md)** - Hugging Face Spaces deployment
 
 ### **Other Documentation:**
@@ -126,12 +128,29 @@ See `.env.example` for template.
 
 ### Supported Platforms:
 
-#### **Render.com** (Recommended) ⭐
+#### **Railway.app** (Recommended for Production) ⭐⭐⭐
+- **Quick Start**: See [RAILWAY_QUICK_START.md](RAILWAY_QUICK_START.md)
+- **Full Guide**: See [RAILWAY_DEPLOYMENT.md](RAILWAY_DEPLOYMENT.md)
+- **Summary**: See [RAILWAY_SUMMARY.md](RAILWAY_SUMMARY.md)
+- $5 free credit per month
+- No sleeping (always on) - **Best for production!**
+- Auto-deploy from GitHub in 2-3 minutes
+- Custom domain with free SSL
+- Cost: ~$3-5/month after free credit
+- **Best choice for medical app reliability** 🚂
+
+#### **Render.com**
 - **Quick Start**: See [RENDER_QUICK_START.md](RENDER_QUICK_START.md)
 - **Full Guide**: See [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md)
+- **Region Guide**: See [RENDER_REGIONS_GUIDE.md](RENDER_REGIONS_GUIDE.md)
 - Free tier available with 750 hours/month
-- Auto-deploy from GitHub
-- Custom domain support
+- Sleeps after 15 min inactivity (free tier)
+- Singapore region: lowest latency for Indonesia (20-50ms)
+- Starter plan ($7/mo): no sleeping
+- Good for development/staging
+
+#### **Platform Comparison**
+- See [PLATFORM_COMPARISON.md](PLATFORM_COMPARISON.md) for detailed comparison
 
 #### **Hugging Face Spaces**
 - For deployment guide, see [HUGGINGFACE_DEPLOYMENT.md](HUGGINGFACE_DEPLOYMENT.md)

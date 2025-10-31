@@ -6,15 +6,24 @@ Panduan mengubah API URL di frontend setelah deploy ke Render.com
 
 ## 🎯 URL Backend Anda
 
-Setelah deploy ke Render, URL backend akan berbentuk:
+### **Railway.app** (Recommended) ⭐
+```
+https://[PROJECT-NAME]-[ENVIRONMENT].up.railway.app
+```
 
+**Contoh:**
+- Project: `pkmglyra-backend`
+- Environment: `production`
+- URL: `https://pkmglyra-backend-production.up.railway.app`
+
+### **Render.com**
 ```
 https://[SERVICE-NAME].onrender.com
 ```
 
 **Contoh:**
-- Service name di Render: `pkmglyra-backend`
-- URL lengkap: `https://pkmglyra-backend.onrender.com`
+- Service name: `pkmglyra-backend`
+- URL: `https://pkmglyra-backend.onrender.com`
 
 ---
 
@@ -34,19 +43,25 @@ REACT_APP_API_URL=http://localhost:7860
 # atau
 NEXT_PUBLIC_API_URL=http://localhost:7860
 
-# Production (Render)
-VITE_API_URL=https://pkmglyra-backend.onrender.com
-REACT_APP_API_URL=https://pkmglyra-backend.onrender.com
-NEXT_PUBLIC_API_URL=https://pkmglyra-backend.onrender.com
+# Production Railway
+VITE_API_URL=https://pkmglyra-backend-production.up.railway.app
+REACT_APP_API_URL=https://pkmglyra-backend-production.up.railway.app
+NEXT_PUBLIC_API_URL=https://pkmglyra-backend-production.up.railway.app
+
+# Production Render (alternative)
+# VITE_API_URL=https://pkmglyra-backend.onrender.com
 ```
 
 **Untuk production, buat `.env.production`:**
 
 ```env
-# .env.production
-VITE_API_URL=https://pkmglyra-backend.onrender.com
-REACT_APP_API_URL=https://pkmglyra-backend.onrender.com
-NEXT_PUBLIC_API_URL=https://pkmglyra-backend.onrender.com
+# .env.production (Railway - Recommended)
+VITE_API_URL=https://pkmglyra-backend-production.up.railway.app
+REACT_APP_API_URL=https://pkmglyra-backend-production.up.railway.app
+NEXT_PUBLIC_API_URL=https://pkmglyra-backend-production.up.railway.app
+
+# atau Render
+# VITE_API_URL=https://pkmglyra-backend.onrender.com
 ```
 
 #### **B. Update kode JavaScript/TypeScript:**
@@ -102,7 +117,7 @@ const isDevelopment = process.env.NODE_ENV === 'development';
 // API Base URL
 export const API_BASE_URL = isDevelopment
   ? 'http://localhost:7860'  // Local development
-  : 'https://pkmglyra-backend.onrender.com';  // Production
+  : 'https://pkmglyra-backend-production.up.railway.app';  // Production (Railway)
 
 // API Endpoints
 export const API_ENDPOINTS = {
@@ -190,7 +205,7 @@ const submitMedicalTest = async (testData) => {
 const CONFIG = {
   API_URL: window.location.hostname === 'localhost'
     ? 'http://localhost:7860'
-    : 'https://pkmglyra-backend.onrender.com'
+    : 'https://pkmglyra-backend-production.up.railway.app'
 };
 ```
 
@@ -235,7 +250,7 @@ class ApiConfig {
     if (isDebug) {
       return 'http://localhost:7860'; // Local
     } else {
-      return 'https://pkmglyra-backend.onrender.com'; // Production
+      return 'https://pkmglyra-backend-production.up.railway.app'; // Production (Railway)
     }
   }
   
@@ -283,7 +298,7 @@ object ApiConfig {
         "http://10.0.2.2:7860" // Android emulator localhost
         // atau "http://localhost:7860" untuk real device
     } else {
-        "https://pkmglyra-backend.onrender.com" // Production
+        "https://pkmglyra-backend-production.up.railway.app" // Production (Railway)
     }
     
     const val LOGIN_URL = "$BASE_URL/api/auth/login"
@@ -303,7 +318,7 @@ struct ApiConfig {
     #if DEBUG
     static let baseURL = "http://localhost:7860"
     #else
-    static let baseURL = "https://pkmglyra-backend.onrender.com"
+    static let baseURL = "https://pkmglyra-backend-production.up.railway.app"
     #endif
     
     static let loginURL = "\(baseURL)/api/auth/login"
@@ -341,7 +356,7 @@ CORS(app, origins=[
 
 ```javascript
 // Test health endpoint
-fetch('https://pkmglyra-backend.onrender.com/health')
+fetch('https://pkmglyra-backend-production.up.railway.app/health')
   .then(res => res.json())
   .then(data => console.log(data));
 
@@ -352,10 +367,10 @@ fetch('https://pkmglyra-backend.onrender.com/health')
 
 ```bash
 # Windows PowerShell
-Invoke-WebRequest https://pkmglyra-backend.onrender.com/health | Select-Object -Expand Content
+Invoke-WebRequest https://pkmglyra-backend-production.up.railway.app/health | Select-Object -Expand Content
 
 # Linux/Mac
-curl https://pkmglyra-backend.onrender.com/health
+curl https://pkmglyra-backend-production.up.railway.app/health
 ```
 
 ---
@@ -408,7 +423,7 @@ ERR_CONNECTION_REFUSED
 ### **Create React App**
 ```bash
 # .env.local
-REACT_APP_API_URL=https://pkmglyra-backend.onrender.com
+REACT_APP_API_URL=https://pkmglyra-backend-production.up.railway.app
 
 # Usage
 const API_URL = process.env.REACT_APP_API_URL;
@@ -417,7 +432,7 @@ const API_URL = process.env.REACT_APP_API_URL;
 ### **Vite (React/Vue/Svelte)**
 ```bash
 # .env
-VITE_API_URL=https://pkmglyra-backend.onrender.com
+VITE_API_URL=https://pkmglyra-backend-production.up.railway.app
 
 # Usage
 const API_URL = import.meta.env.VITE_API_URL;
@@ -426,7 +441,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 ### **Next.js**
 ```bash
 # .env.local
-NEXT_PUBLIC_API_URL=https://pkmglyra-backend.onrender.com
+NEXT_PUBLIC_API_URL=https://pkmglyra-backend-production.up.railway.app
 
 # Usage (Client-side)
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -446,11 +461,12 @@ export const environment = {
 // environment.prod.ts (production)
 export const environment = {
   production: true,
-  apiUrl: 'https://pkmglyra-backend.onrender.com'
+  apiUrl: 'https://pkmglyra-backend-production.up.railway.app'
 };
 ```
 
 ---
 
 **Last Updated**: October 31, 2025  
-**Backend URL**: `https://pkmglyra-backend.onrender.com` (ganti dengan URL Anda)
+**Backend URL (Railway)**: `https://pkmglyra-backend-production.up.railway.app` (ganti dengan URL Anda)  
+**Backend URL (Render)**: `https://pkmglyra-backend.onrender.com` (alternative)
